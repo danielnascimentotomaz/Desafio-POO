@@ -42,4 +42,16 @@ public class ImovelRepositoryImpl implements IImovelRepository{
                 .findFirst()
                 .orElse(null);
     }
+
+    @Override
+    public void atualizar(Imovel imovelAtualizado) {
+        for (int i = 0; i < imoveis.size(); i++) {
+            Imovel atual = imoveis.get(i);
+            if (atual.getNumero().equals(imovelAtualizado.getNumero())) {
+                imoveis.set(i, imovelAtualizado);
+                break;
+            }
+        }
+
+    }
 }

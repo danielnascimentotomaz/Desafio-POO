@@ -30,4 +30,45 @@ public class ImovelServiceImpl implements IImovelService {
         return false;
 
     }
+
+
+    @Override
+    public String alugarImovel(String numero) {
+        Imovel imovel = imovelRepository.buscarPorNumero(numero);
+        if (imovel == null) {
+          return "Imovel nao encontrado.";
+
+        }
+
+        if (imovel.isAlugado()) {
+            return "O imovel ja esta alugado.";
+        }
+
+        imovel.setAlugado(true);
+        imovelRepository.atualizar(imovel);
+        return "Imovel alugado com sucesso!";
+
+    }
+
+
+    @Override
+    public String desalugarImovel(String numero) {
+        Imovel imovel = imovelRepository.buscarPorNumero(numero);
+
+        if (imovel == null) {
+            return "Imovel nao encontrado.";
+        }
+
+        if (!imovel.isAlugado()) {
+            return "O imovel ja esta disponível.";
+        }
+
+        imovel.setAlugado(false);
+        imovelRepository.atualizar(imovel);
+        return "Imovel liberado com sucesso!";
+
+    }
+
+
+
 }

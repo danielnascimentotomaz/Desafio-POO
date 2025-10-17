@@ -25,8 +25,9 @@ public class Main {
             switch (opcao) {
                 case 1 -> cadastrarImovel();
                 case 2 -> listarImoveis();
-               // case 3 -> alterarStatus();
-                case 4 -> deletarImovel();
+                case 3 -> alugarImovel();
+                case 4 -> desalugarImovel();
+                case 5 -> deletarImovel();
                 case 0 -> System.out.println("Saindo do sistema...");
                 default -> System.out.println("Opção inválida!");
             }
@@ -40,13 +41,17 @@ public class Main {
 
 
 
+
     private static void mostrarMenu() {
         System.out.println("\n===== SISTEMA IMOBILIÁRIO =====");
+        System.out.println("=================================");
         System.out.println("1 - Cadastrar imóvel");
         System.out.println("2 - Listar imóveis");
-        System.out.println("3 - Alugar / Liberar imóvel");
-        System.out.println("4 - Deletar imóvel");
+        System.out.println("3 - Alugar imovel");
+        System.out.println("4 - Liberar imovel");
+        System.out.println("5 - Deletar imovel");
         System.out.println("0 - Sair");
+        System.out.println("=================================");
         System.out.print("Escolha uma opção: ");
     }
 
@@ -92,16 +97,48 @@ public class Main {
     }
 
 
+    private static void alugarImovel() {
+        System.out.println("-----------------------------------------");
+        System.out.print("Digite o número do imóvel que deseja alugar: ");
+        String numero = sc.nextLine();
+        String menssage = imovelService.alugarImovel(numero);
+
+        System.out.println("-----------------------------------------");
+        System.out.println(menssage);
+        System.out.println("-----------------------------------------");
+
+
+    }
+
+
+    private static void desalugarImovel() {
+        System.out.println("-----------------------------------------");
+        System.out.print("Digite o número do imóvel que deseja liberar: ");
+        String numero = sc.nextLine();
+
+        String messagem = imovelService.desalugarImovel(numero);
+
+        System.out.println("-----------------------------------------");
+        System.out.println(messagem);
+        System.out.println("-----------------------------------------");
+
+
+    }
+
     private static void deletarImovel() {
+        System.out.println("-----------------------------------------");
+
         System.out.print("Digite o número do imóvel que deseja deletar: ");
         String numero = sc.nextLine();
 
         boolean deletado = imovelService.deletarImovelPorNumero(numero);
+
         if (deletado) {
             System.out.println("Imóvel deletado com sucesso!");
         } else {
             System.out.println("Não foi possível deletar o imóvel. Verifique o número informado.");
         }
+
 
 
 

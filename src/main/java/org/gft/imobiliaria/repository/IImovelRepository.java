@@ -10,4 +10,6 @@ public interface IImovelRepository {
     List<Imovel> buscarTodos();
 
     Imovel buscarPorNumero(String numero);
+
+     void atualizar(Imovel imovelAtualizado);
 }
