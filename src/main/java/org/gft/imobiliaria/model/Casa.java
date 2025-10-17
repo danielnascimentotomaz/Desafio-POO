@@ -21,8 +21,12 @@ public class Casa extends Imovel{
     }
 
     @Override
-    public boolean estaAlugado() {
-        return alugado;
+    public String estaAlugado() {
+        if (isAlugado()) {
+            return "A casa esta alugada";
+        } else {
+            return "A casa esta disponível";
+        }
     }
 
     @Override

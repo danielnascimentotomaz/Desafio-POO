@@ -94,7 +94,7 @@ public abstract class  Imovel {
                 '}';
     }
 
-    public abstract  boolean estaAlugado();
+    public abstract String estaAlugado();
     public  abstract Integer calcularAluguel(int meses);
 
     public String contatoProprietário(){

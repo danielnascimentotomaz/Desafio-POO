@@ -22,8 +22,12 @@ public class Apartamento extends Imovel {
     }
 
     @Override
-    public boolean estaAlugado() {
-        return alugado;
+    public String estaAlugado() {
+        if(isAlugado()){
+            return "O apartamento de numero " + getNumero() + " esta alugado";
+        } else {
+            return "O apartamento de numero " + getNumero() + " esta disponível";
+        }
     }
 
     @Override
