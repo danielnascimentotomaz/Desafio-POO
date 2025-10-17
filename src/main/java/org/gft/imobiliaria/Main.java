@@ -1,14 +1,94 @@
 package org.gft.imobiliaria;
 
 
+import org.gft.imobiliaria.model.Apartamento;
+import org.gft.imobiliaria.model.Casa;
+import org.gft.imobiliaria.model.Imovel;
+import org.gft.imobiliaria.model.Proprietario;
+import org.gft.imobiliaria.service.IImovelService;
+import org.gft.imobiliaria.service.ImovelServiceImpl;
+
+import java.util.List;
+import java.util.Scanner;
+
 public class Main {
+    private static final Scanner sc = new Scanner(System.in);
+    private static final IImovelService imovelService = new ImovelServiceImpl();
+
     public static void main(String[] args) {
+        int opcao;
+        do {
+            mostrarMenu();
+            opcao = sc.nextInt();
+            sc.nextLine();
 
-        System.out.printf("Hello and welcome!");
+            switch (opcao) {
+                case 1 -> cadastrarImovel();
+                case 2 -> listarImoveis();
+               // case 3 -> alterarStatus();
+                //case 4 -> deletarImovel();
+                case 0 -> System.out.println("Saindo do sistema...");
+                default -> System.out.println("Opção inválida!");
+            }
 
-        for (int i = 1; i <= 5; i++) {
+        } while (opcao != 0);
 
-            System.out.println("i = " + i);
-        }
+
+
+
     }
+
+    private static void mostrarMenu() {
+        System.out.println("\n===== SISTEMA IMOBILIÁRIO =====");
+        System.out.println("1 - Cadastrar imóvel");
+        System.out.println("2 - Listar imóveis");
+        System.out.println("3 - Alugar / Liberar imóvel");
+        System.out.println("4 - Deletar imóvel");
+        System.out.println("0 - Sair");
+        System.out.print("Escolha uma opção: ");
+    }
+
+    private static void cadastrarImovel() {
+        System.out.println("\nQual tipo de imóvel deseja cadastrar?");
+        System.out.println("1 - Casa");
+        System.out.println("2 - Apartamento");
+        System.out.print("Opção: ");
+        int tipo = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Digite o endereço: ");
+        String endereco = sc.nextLine();
+        System.out.print("Digite o número: ");
+        String numero = sc.nextLine();
+        System.out.print("Nome do proprietário: ");
+        String nome = sc.nextLine();
+        System.out.print("Telefone do proprietário: ");
+        String telefone = sc.nextLine();
+        System.out.print("CPF do proprietário: ");
+        String cpf = sc.nextLine();
+
+        Proprietario proprietario = new Proprietario(nome, telefone, cpf);
+        Imovel imovel = (tipo == 1) ? new Casa(endereco, numero, proprietario) :
+                                      new Apartamento(endereco, numero, proprietario);
+
+       imovelService.cadastrarImovel(imovel);
+
+
+    }
+
+    private static void listarImoveis() {
+        System.out.println("========================================");
+        System.out.println("Lista de imoveis disponiveis no sistema");
+        System.out.println("-----------------------------------------");
+        List<Imovel> imoveis = imovelService.listarImoveis();
+
+        for (Imovel x : imoveis) {
+            System.out.print(x);
+            System.out.println("-----------------------------------------");
+        }
+
+    }
+
+
+
 }
