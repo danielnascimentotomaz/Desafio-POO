@@ -1,7 +1,9 @@
 package org.gft.imobiliaria.service;
 
+import org.gft.imobiliaria.exception.ImovelJaAlugadoException;
 import org.gft.imobiliaria.exception.ImovelNaoEncontradoException;
 import org.gft.imobiliaria.model.Imovel;
+import org.gft.imobiliaria.model.Inquilino;
 import org.gft.imobiliaria.repository.IImovelRepository;
 import org.gft.imobiliaria.repository.ImovelRepositoryImpl;
 
@@ -90,6 +92,29 @@ public class ImovelServiceImpl implements IImovelService {
         }
 
         return imovel.estaAlugado();
+    }
+
+    @Override
+    public boolean cadastrarInquilinoNoImovel(String numero, Inquilino inquilino) {
+        Imovel imovel = imovelRepository.buscarPorNumero(numero);
+        if (imovel == null) {
+            throw new ImovelNaoEncontradoException(numero);
+        }
+
+        if (imovel.isAlugado()){
+            throw new ImovelJaAlugadoException("O imovel " + numero + " ja esta alugado!");
+        }
+
+        //Adicionar iquilino Imovel
+        imovel.setInquilino(inquilino);
+
+        //Alugar Imovel
+        imovel.setAlugado(true);
+
+        imovelRepository.atualizar(imovel);
+
+        return true;
+
     }
 
 

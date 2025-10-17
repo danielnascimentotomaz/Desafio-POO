@@ -74,6 +74,14 @@ public abstract class  Imovel {
         this.valorAluguel = valorAluguel;
     }
 
+    public Inquilino getInquilino() {
+        return inquilino;
+    }
+
+    public void setInquilino(Inquilino inquilino) {
+        this.inquilino = inquilino;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
@@ -108,9 +116,6 @@ public abstract class  Imovel {
         return mensagem;
 
     }
-
-
-
 
 
 

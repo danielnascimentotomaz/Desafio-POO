@@ -13,13 +13,25 @@ public class Apartamento extends Imovel {
 
     @Override
     public String toString() {
-        return "Tipo do imovel : Apartamento\n" +
-                "Proprietario: " + getProprietario().getNome() + "\n" +
-                "Contato: " + getProprietario().getTelefone() + "\n" +
-                "Endereco: " + getEndereco() + "\n" +
-                "Numero: " + getNumero() + "\n" +
-                "Alugado: " + isAlugado() + "\n";
+        String info = "Tipo do imovel: Apartamento\n" +
+                "Proprietário: " + getProprietario().getNome() + "\n" +
+                "Contato do proprietário: " + getProprietario().getTelefone() + "\n" +
+                "Endereço: " + getEndereco() + "\n" +
+                "Número: " + getNumero() + "\n" +
+                "Alugado: " + (isAlugado() ? "Sim" : "Não") + "\n";
+
+        if (isAlugado() && getInquilino() != null) {
+            info += "----- Dados do Inquilino -----\n" +
+                    "Nome: " + getInquilino().getNome() + "\n" +
+                    "Telefone: " + getInquilino().getTelefone() + "\n" +
+                    "Email: " + getInquilino().getEmail() + "\n";
+        }
+
+        return info;
     }
+
+
+
 
     @Override
     public String estaAlugado() {

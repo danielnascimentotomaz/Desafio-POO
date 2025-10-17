@@ -1,11 +1,9 @@
 package org.gft.imobiliaria;
 
 
+import org.gft.imobiliaria.exception.ImovelJaAlugadoException;
 import org.gft.imobiliaria.exception.ImovelNaoEncontradoException;
-import org.gft.imobiliaria.model.Apartamento;
-import org.gft.imobiliaria.model.Casa;
-import org.gft.imobiliaria.model.Imovel;
-import org.gft.imobiliaria.model.Proprietario;
+import org.gft.imobiliaria.model.*;
 import org.gft.imobiliaria.service.IImovelService;
 import org.gft.imobiliaria.service.ImovelServiceImpl;
 
@@ -31,6 +29,7 @@ public class Main {
                 case 5 -> deletarImovel();
                 case 6 -> calcularAluguel();
                 case 7 -> verificarStatusDoImovel();
+                case 8 -> cadastrarInquilino();
                 case 0 -> System.out.println("Saindo do sistema...");
                 default -> System.out.println("Opção inválida!");
             }
@@ -43,9 +42,8 @@ public class Main {
     }
 
 
-
-
     private static void mostrarMenu() {
+        System.out.println("=================================");
         System.out.println("\n===== SISTEMA IMOBILIÁRIO =====");
         System.out.println("=================================");
         System.out.println("1 - Cadastrar imóvel");
@@ -55,6 +53,7 @@ public class Main {
         System.out.println("5 - Deletar imovel");
         System.out.println("6 - Calcular valor total do aluguel");
         System.out.println("7 - Verificar status do imovel");
+        System.out.println("8 - Cadastrar inquilino");
 
 
         System.out.println("0 - Sair");
@@ -193,7 +192,46 @@ public class Main {
         }
 
 
+
+
     }
+
+    private static void cadastrarInquilino() {
+        System.out.print("Digite o nome do inquilino: ");
+        String nome = sc.nextLine();
+
+        System.out.print("Digite o CPF: ");
+        String cpf = sc.nextLine();
+
+        System.out.print("Digite o telefone: ");
+        String telefone = sc.nextLine();
+
+        System.out.print("Digite o e-mail: ");
+        String email = sc.nextLine();
+
+        System.out.print("Digite o número do imóvel para alugar: ");
+        String numeroImovel = sc.nextLine();
+
+
+        Inquilino inquilino = new Inquilino(nome,cpf,telefone,email);
+
+        try {
+            imovelService.cadastrarInquilinoNoImovel(numeroImovel,inquilino);
+
+            System.out.println("-----------------------------------------");
+            System.out.println("Inquilino cadastrado com sucesso!");
+            System.out.println("-----------------------------------------");
+
+        }catch (ImovelNaoEncontradoException | ImovelJaAlugadoException e){
+
+            System.out.println("-----------------------------------------");
+            System.out.println("Error:"+ e.getMessage());
+            System.out.println("-----------------------------------------");
+        }
+
+
+    }
+
 
 
 
