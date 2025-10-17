@@ -8,6 +8,7 @@ public abstract class  Imovel {
     protected boolean alugado;
     private Proprietario proprietario;
     private double valorAluguel;
+    private Inquilino inquilino;
 
 
 
@@ -21,6 +22,7 @@ public abstract class  Imovel {
         this.numero = numero;
         this.alugado = false;
         this.proprietario = proprietario;
+        this.inquilino = null;
     }
 
     public Imovel(String endereco, String numero, Proprietario proprietario, double valorAluguel) {
