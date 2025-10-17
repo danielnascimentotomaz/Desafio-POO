@@ -30,6 +30,7 @@ public class Main {
                 case 4 -> desalugarImovel();
                 case 5 -> deletarImovel();
                 case 6 -> calcularAluguel();
+                case 7 -> verificarStatusDoImovel();
                 case 0 -> System.out.println("Saindo do sistema...");
                 default -> System.out.println("Opção inválida!");
             }
@@ -53,6 +54,8 @@ public class Main {
         System.out.println("4 - Liberar imovel");
         System.out.println("5 - Deletar imovel");
         System.out.println("6 - Calcular valor total do aluguel");
+        System.out.println("7 - Verificar status do imovel");
+
 
         System.out.println("0 - Sair");
         System.out.println("=================================");
@@ -134,7 +137,7 @@ public class Main {
     private static void deletarImovel() {
         System.out.println("-----------------------------------------");
 
-        System.out.print("Digite o número do imóvel que deseja deletar: ");
+        System.out.print("Digite o numero do imovel que deseja deletar: ");
         String numero = sc.nextLine();
 
         boolean deletado = imovelService.deletarImovelPorNumero(numero);
@@ -167,6 +170,27 @@ public class Main {
         }
 
 
+    }
+
+    private static void verificarStatusDoImovel(){
+        System.out.println("-----------------------------------------");
+
+        System.out.print("Digite o numero do imovel que deseja Verificar se esta disponivel: ");
+
+        String numero = sc.nextLine();
+
+        try {
+            String messagem = imovelService.verificarStatus(numero);
+
+            System.out.println("-----------------------------------------");
+            System.out.println(messagem);
+            System.out.println("-----------------------------------------");
+
+        }catch (ImovelNaoEncontradoException e){
+            System.out.println("-----------------------------------------");
+            System.out.println(e.getMessage());
+            System.out.println("-----------------------------------------");
+        }
 
 
     }

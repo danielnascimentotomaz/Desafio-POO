@@ -12,6 +12,7 @@ public interface IImovelService {
      String alugarImovel(String numero);
      String desalugarImovel(String numero);
      Integer calcularAluguelTotal(String numero, int meses);
+    String verificarStatus(String numero);
 
 
 

@@ -82,5 +82,15 @@ public class ImovelServiceImpl implements IImovelService {
         return imovel.calcularAluguel(meses);
     }
 
+    @Override
+    public String verificarStatus(String numero) {
+        Imovel imovel = imovelRepository.buscarPorNumero(numero);
+        if (imovel == null) {
+            throw new ImovelNaoEncontradoException(numero);
+        }
+
+        return imovel.estaAlugado();
+    }
+
 
 }
