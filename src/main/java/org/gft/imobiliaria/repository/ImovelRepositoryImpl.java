@@ -26,6 +26,11 @@ public class ImovelRepositoryImpl implements IImovelRepository{
     }
 
     @Override
+    public boolean deletar(Imovel imovel) {
+        return imoveis.remove(imovel);
+    }
+
+    @Override
     public List<Imovel> buscarTodos() {
         return new ArrayList<>(imoveis);
     }

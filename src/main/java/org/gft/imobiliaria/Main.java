@@ -26,7 +26,7 @@ public class Main {
                 case 1 -> cadastrarImovel();
                 case 2 -> listarImoveis();
                // case 3 -> alterarStatus();
-                //case 4 -> deletarImovel();
+                case 4 -> deletarImovel();
                 case 0 -> System.out.println("Saindo do sistema...");
                 default -> System.out.println("Opção inválida!");
             }
@@ -37,6 +37,8 @@ public class Main {
 
 
     }
+
+
 
     private static void mostrarMenu() {
         System.out.println("\n===== SISTEMA IMOBILIÁRIO =====");
@@ -86,6 +88,23 @@ public class Main {
             System.out.print(x);
             System.out.println("-----------------------------------------");
         }
+
+    }
+
+
+    private static void deletarImovel() {
+        System.out.print("Digite o número do imóvel que deseja deletar: ");
+        String numero = sc.nextLine();
+
+        boolean deletado = imovelService.deletarImovelPorNumero(numero);
+        if (deletado) {
+            System.out.println("Imóvel deletado com sucesso!");
+        } else {
+            System.out.println("Não foi possível deletar o imóvel. Verifique o número informado.");
+        }
+
+
+
 
     }
 

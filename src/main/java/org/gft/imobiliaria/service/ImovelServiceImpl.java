@@ -20,4 +20,14 @@ public class ImovelServiceImpl implements IImovelService {
     public List<Imovel> listarImoveis() {
         return imovelRepository.buscarTodos();
     }
+
+    @Override
+    public boolean deletarImovelPorNumero(String numero) {
+        Imovel imovel = imovelRepository.buscarPorNumero(numero);
+        if (imovel != null) {
+            return imovelRepository.deletar(imovel);
+        }
+        return false;
+
+    }
 }

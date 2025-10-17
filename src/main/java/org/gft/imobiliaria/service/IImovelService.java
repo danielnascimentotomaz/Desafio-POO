@@ -8,5 +8,11 @@ public interface IImovelService {
 
      boolean cadastrarImovel(Imovel imovel);
      List<Imovel> listarImoveis();
+     public boolean deletarImovelPorNumero(String numero);
+
+
+
+
+
 
 }
