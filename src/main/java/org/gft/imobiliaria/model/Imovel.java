@@ -7,15 +7,28 @@ public abstract class  Imovel {
     protected String numero;
     protected boolean alugado;
     private Proprietario proprietario;
+    private double valorAluguel;
+
+
 
     public Imovel() {
     }
+
+
 
     public Imovel(String endereco, String numero, Proprietario proprietario) {
         this.endereco = endereco;
         this.numero = numero;
         this.alugado = false;
         this.proprietario = proprietario;
+    }
+
+    public Imovel(String endereco, String numero, Proprietario proprietario, double valorAluguel) {
+        this.endereco = endereco;
+        this.numero = numero;
+        this.alugado = false;
+        this.proprietario = proprietario;
+        this.valorAluguel = valorAluguel;
     }
 
     public String getEndereco() {
@@ -48,6 +61,15 @@ public abstract class  Imovel {
 
     public void setAlugado(boolean alugado) {
         this.alugado = alugado;
+    }
+
+
+    public double getValorAluguel() {
+        return valorAluguel;
+    }
+
+    public void setValorAluguel(double valorAluguel) {
+        this.valorAluguel = valorAluguel;
     }
 
     @Override

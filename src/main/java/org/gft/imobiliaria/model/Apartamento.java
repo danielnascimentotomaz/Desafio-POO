@@ -8,7 +8,7 @@ public class Apartamento extends Imovel {
     }
 
     public Apartamento(String endereco, String numero, Proprietario proprietario) {
-        super(endereco, numero, proprietario);
+        super(endereco,numero,proprietario,VALOR_MENSAL);
     }
 
     @Override
@@ -28,6 +28,18 @@ public class Apartamento extends Imovel {
 
     @Override
     public Integer calcularAluguel(int meses) {
-        return VALOR_MENSAL * meses;
+        double total = VALOR_MENSAL * meses;
+        double desconto = 0;
+
+        if (meses >= 36) {       // 3 anos ou mais
+            desconto = 0.15;
+        } else if (meses >= 24) { // 2 anos
+            desconto = 0.10;
+        } else if (meses >= 12) { // 1 ano
+            desconto = 0.05;
+        }
+
+        total = total * (1 - desconto);
+        return (int) Math.round(total);
     }
 }

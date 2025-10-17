@@ -1,5 +1,6 @@
 package org.gft.imobiliaria.service;
 
+import org.gft.imobiliaria.exception.ImovelNaoEncontradoException;
 import org.gft.imobiliaria.model.Imovel;
 import org.gft.imobiliaria.repository.IImovelRepository;
 import org.gft.imobiliaria.repository.ImovelRepositoryImpl;
@@ -55,6 +56,7 @@ public class ImovelServiceImpl implements IImovelService {
     public String desalugarImovel(String numero) {
         Imovel imovel = imovelRepository.buscarPorNumero(numero);
 
+
         if (imovel == null) {
             return "Imovel nao encontrado.";
         }
@@ -69,6 +71,16 @@ public class ImovelServiceImpl implements IImovelService {
 
     }
 
+    @Override
+    public Integer calcularAluguelTotal(String numero, int meses) {
+        Imovel imovel = imovelRepository.buscarPorNumero(numero);
+
+        if (imovel == null) {
+            throw new ImovelNaoEncontradoException(numero);
+        }
+
+        return imovel.calcularAluguel(meses);
+    }
 
 
 }

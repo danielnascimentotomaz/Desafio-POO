@@ -1,6 +1,7 @@
 package org.gft.imobiliaria;
 
 
+import org.gft.imobiliaria.exception.ImovelNaoEncontradoException;
 import org.gft.imobiliaria.model.Apartamento;
 import org.gft.imobiliaria.model.Casa;
 import org.gft.imobiliaria.model.Imovel;
@@ -28,6 +29,7 @@ public class Main {
                 case 3 -> alugarImovel();
                 case 4 -> desalugarImovel();
                 case 5 -> deletarImovel();
+                case 6 -> calcularAluguel();
                 case 0 -> System.out.println("Saindo do sistema...");
                 default -> System.out.println("Opção inválida!");
             }
@@ -50,10 +52,13 @@ public class Main {
         System.out.println("3 - Alugar imovel");
         System.out.println("4 - Liberar imovel");
         System.out.println("5 - Deletar imovel");
+        System.out.println("6 - Calcular valor total do aluguel");
+
         System.out.println("0 - Sair");
         System.out.println("=================================");
         System.out.print("Escolha uma opção: ");
     }
+
 
     private static void cadastrarImovel() {
         System.out.println("\nQual tipo de imóvel deseja cadastrar?");
@@ -80,8 +85,9 @@ public class Main {
 
        imovelService.cadastrarImovel(imovel);
 
-
     }
+
+
 
     private static void listarImoveis() {
         System.out.println("========================================");
@@ -139,6 +145,26 @@ public class Main {
             System.out.println("Não foi possível deletar o imóvel. Verifique o número informado.");
         }
 
+    }
+
+
+    private static void calcularAluguel() {
+
+        System.out.print("Digite o numero do imovel: ");
+        String numero = sc.nextLine();
+
+        System.out.print("Digite o numero de meses de locacao: ");
+        int meses = sc.nextInt();
+        sc.nextLine();
+
+
+        try {
+
+            int total = imovelService.calcularAluguelTotal(numero,meses);
+            System.out.printf("Valor total do aluguel por %d meses: R$ %d%n", meses, total);
+        }catch (ImovelNaoEncontradoException e){
+            System.out.println( e.getMessage());
+        }
 
 
 
