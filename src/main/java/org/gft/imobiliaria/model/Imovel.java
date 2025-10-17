@@ -1,0 +1,93 @@
+package org.gft.imobiliaria.model;
+
+import java.util.Objects;
+
+public abstract class  Imovel {
+    protected String endereco;
+    protected String numero;
+    protected boolean alugado;
+    private Proprietario proprietario;
+
+    public Imovel() {
+    }
+
+    public Imovel(String endereco, String numero, Proprietario proprietario) {
+        this.endereco = endereco;
+        this.numero = numero;
+        this.alugado = false;
+        this.proprietario = proprietario;
+    }
+
+    public String getEndereco() {
+        return endereco;
+    }
+
+    public void setEndereco(String endereco) {
+        this.endereco = endereco;
+    }
+
+    public String getNumero() {
+        return numero;
+    }
+
+    public void setNumero(String numero) {
+        this.numero = numero;
+    }
+
+    public Proprietario getProprietario() {
+        return proprietario;
+    }
+
+    public void setProprietario(Proprietario proprietario) {
+        this.proprietario = proprietario;
+    }
+
+    public boolean isAlugado() {
+        return alugado;
+    }
+
+    public void setAlugado(boolean alugado) {
+        this.alugado = alugado;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Imovel imovel = (Imovel) o;
+        return Objects.equals(endereco, imovel.endereco) && Objects.equals(numero, imovel.numero);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(endereco, numero);
+    }
+
+    @Override
+    public String toString() {
+        return "Imovel{" +
+                "endereco='" + endereco + '\'' +
+                ", numero='" + numero + '\'' +
+                ", alugado=" + alugado +
+                ", proprietario=" + proprietario +
+                '}';
+    }
+
+    public abstract  boolean estaAlugado();
+    public  abstract Integer calcularAluguel(int meses);
+
+    public String contatoProprietário(){
+        String mensagem = """
+        Proprietário: %s
+        Telefone: %s
+        """.formatted(proprietario.getNome(), proprietario.getTelefone());
+
+        return mensagem;
+
+    }
+
+
+
+
+
+
+}
